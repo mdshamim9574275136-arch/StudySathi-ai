@@ -45,7 +45,30 @@ export default async (req) => {
     const imagePart = extractImage(body.image);
     if (!question && !imagePart) return json({ error: "Type a question or attach a photo first." }, 400);
     if (question.length > 4000) return json({ error: "Please keep your question under 4000 characters." }, 400);
+const dateTimeQuestion = /\b(today|date|day|time|year|din|tareekh|tarikh|samay|waqt|baje|kaunsa din|kaun sa din|aaj kya hai|abhi kitne baje)\b/i.test(question);
 
+if (dateTimeQuestion) {
+  const now = new Date();
+
+  const date = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  }).format(now);
+
+  const time = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+
+  return json({
+    reply: `Aaj ${date} hai aur abhi India mein ${time} baj rahe hain.`
+  });
+}
     const language = String(body.language || "Auto detect").slice(0, 40);
     const subject = String(body.subject || "General study help").slice(0, 80);
     const mode = String(body.mode || "Standard").slice(0, 40);
