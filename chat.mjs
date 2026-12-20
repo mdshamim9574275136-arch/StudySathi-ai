@@ -45,7 +45,7 @@ export default async (req) => {
     const imagePart = extractImage(body.image);
     if (!question && !imagePart) return json({ error: "Type a question or attach a photo first." }, 400);
     if (question.length > 4000) return json({ error: "Please keep your question under 4000 characters." }, 400);
-const dateTimeQuestion = /\b(today|date|day|time|year|din|tareekh|tarikh|samay|waqt|baje|kaunsa din|kaun sa din|aaj kya hai|abhi kitne baje)\b/i.test(question);
+const dateTimeQuestion = /(today|date|day|time|year|din|tareekh|tarikh|samay|waqt|baje|aaj|abhi|kaunsa din|kaun sa din|kitne baje|kya date|current time|current date)/i.test(question);
 
 if (dateTimeQuestion) {
   const now = new Date();
