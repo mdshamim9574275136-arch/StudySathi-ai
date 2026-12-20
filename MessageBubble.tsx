@@ -26,6 +26,12 @@ marked.setOptions({
   gfm: true,
   breaks: true,
 });
+marked.use(
+  markedKatex({
+    throwOnError: false,
+    nonStandard: true,
+  })
+);
 
 export const MessageBubble: React.FC<MessageBubbleProps> = ({
   message,
