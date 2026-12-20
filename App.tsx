@@ -519,6 +519,133 @@ if (dateTimeQuestion && !imageToSend) {
         simpleMode={simpleMode}
         onToggleSimpleMode={handleToggleSimpleMode}
       />
+            <div className="w-full max-w-6xl mx-auto px-3 pt-3">
+        <button
+          type="button"
+          onClick={() => setShowNcertLibrary(true)}
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white border border-indigo-200 text-indigo-700 font-bold shadow-sm hover:bg-indigo-50 transition-colors"
+        >
+          <span className="text-xl">📚</span>
+          NCERT Digital Library
+          <span>→</span>
+        </button>
+      </div>
+
+      {showNcertLibrary && (
+        <div className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3">
+          <div className="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl">
+
+            <div className="bg-gradient-to-r from-indigo-700 to-purple-700 p-5 text-white rounded-t-3xl">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold tracking-widest text-indigo-200">
+                    STUDYSAATHI AI
+                  </p>
+                  <h2 className="text-2xl font-black mt-1">
+                    📚 NCERT Library
+                  </h2>
+                  <p className="text-sm text-indigo-100 mt-1">
+                    Your official digital study collection
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowNcertLibrary(false)}
+                  className="w-9 h-9 rounded-full bg-white/20 text-white text-xl"
+                  aria-label="Close NCERT Library"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div className="p-5 space-y-5">
+
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Select Your Class
+                </label>
+
+                <select
+                  value={ncertClass}
+                  onChange={(e) => setNcertClass(e.target.value)}
+                  className="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold"
+                >
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <option key={i + 1} value={String(i + 1)}>
+                      Class {i + 1}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Select Language
+                </label>
+
+                <select
+                  value={ncertLanguage}
+                  onChange={(e) => setNcertLanguage(e.target.value)}
+                  className="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold"
+                >
+                  <option value="Hindi">हिंदी (Hindi)</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+
+              <div className="rounded-2xl bg-indigo-50 border border-indigo-100 p-4">
+                <p className="font-bold text-indigo-900">
+                  Your selected books
+                </p>
+                <p className="text-sm text-indigo-700 mt-1">
+                  Class {ncertClass} · {ncertLanguage}
+                </p>
+                <p className="text-xs text-slate-600 mt-2">
+                  Open the official NCERT portal and select your class,
+                  subject and language to access textbooks.
+                </p>
+              </div>
+
+              <a
+                href="https://ncert.nic.in/textbook.php"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full p-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md"
+              >
+                📖 Open Official NCERT Textbooks
+                <span>↗</span>
+              </a>
+
+              <a
+                href="https://epathshala.nic.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-50"
+              >
+                📱 Explore ePathshala
+                <span>↗</span>
+              </a>
+
+              <a
+                href="https://diksha.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-emerald-200 text-emerald-700 font-bold hover:bg-emerald-50"
+              >
+                🎓 Explore DIKSHA
+                <span>↗</span>
+              </a>
+
+              <p className="text-center text-[11px] text-slate-400">
+                Official educational resources · NCERT / ePathshala / DIKSHA
+              </p>
+
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Clean AI-only StudySaathi dashboard */}
       <section className="ss-dashboard-hero mx-auto w-full max-w-6xl px-3 sm:px-5 pt-4 pb-3">
