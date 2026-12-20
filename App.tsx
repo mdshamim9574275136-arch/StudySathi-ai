@@ -381,6 +381,39 @@ export default function App() {
         role: m.role,
         text: m.text,
       }));
+      const dateTimeQuestion =
+  /(today|date|day|time|year|din|tareekh|tarikh|samay|waqt|baje|aaj|abhi|kaunsa din|kaun sa din|kitne baje)/i.test(textToSend);
+
+if (dateTimeQuestion && !imageToSend) {
+  const now = new Date();
+
+  const date = new Intl.DateTimeFormat('hi-IN', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(now);
+
+  const time = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(now);
+
+  setMessages((prev) => [
+    ...prev,
+    {
+      id: `model-${Date.now()}`,
+      role: 'model',
+      text: `आज ${date} है। अभी भारत में ${time} बजे हैं।`,
+      timestamp: now.toISOString(),
+    },
+  ]);
+
+  return;
+}
 
       const res = await fetch('/api/chat', {
         method: 'POST',
