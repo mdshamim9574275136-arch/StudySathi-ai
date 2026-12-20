@@ -12,6 +12,8 @@ import {
   X
 } from 'lucide-react';
 import { marked } from 'marked';
+import markedKatex from 'marked-katex-extension';
+import 'katex/dist/katex.min.css';
 import { Message } from './types';
 
 interface MessageBubbleProps {
