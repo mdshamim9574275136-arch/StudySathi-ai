@@ -159,6 +159,10 @@ export default function App() {
   const [quizTopic, setQuizTopic] = useState('');
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  // NCERT Library State
+const [showNcertLibrary, setShowNcertLibrary] = useState(false);
+const [ncertClass, setNcertClass] = useState('10');
+const [ncertLanguage, setNcertLanguage] = useState('Hindi');
 
   // Voice recording state
   const [isListening, setIsListening] = useState(false);
