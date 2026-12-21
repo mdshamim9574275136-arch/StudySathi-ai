@@ -184,7 +184,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-indigo-100 overflow-hidden">
+      <div className="bg-white rounded-2xl sm:rounded-3xl max-w-xl w-full max-h-[96dvh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-indigo-100 overflow-hidden">
 
         {/* Header */}
         <div className="px-6 py-4 bg-gradient-to-r from-indigo-700 via-indigo-800 to-purple-800 text-white flex items-center justify-between">
@@ -212,7 +212,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 sm:space-y-5 flex-1">
 
           {/* Topic Generator */}
           {!quizCompleted && (
@@ -309,6 +309,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
           {/* Active Quiz */}
           {!loading && questions.length > 0 && !quizCompleted && currentQ && (
             <div className="space-y-4 pt-2">
+              <QuizRobot />
 
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold border-b border-slate-100 pb-2">
                 <span>
