@@ -163,6 +163,11 @@ export default function App() {
 const [showNcertLibrary, setShowNcertLibrary] = useState(false);
 const [ncertClass, setNcertClass] = useState('10');
 const [ncertLanguage, setNcertLanguage] = useState('Hindi');
+  // GSEB Previous Year Papers Library
+const [showGsebLibrary, setShowGsebLibrary] = useState(false);
+const [gsebClass, setGsebClass] = useState('10');
+const [gsebStream, setGsebStream] = useState('SSC');
+const [gsebYear, setGsebYear] = useState('2022');
 
   // Voice recording state
   const [isListening, setIsListening] = useState(false);
@@ -646,6 +651,132 @@ if (dateTimeQuestion && !imageToSend) {
           </div>
         </div>
       )}
+      
+{/* GSEB Previous Year Papers Button */}
+<div className="w-full max-w-6xl mx-auto px-3 pt-3">
+  <button
+    type="button"
+    onClick={() => setShowGsebLibrary(true)}
+    className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white border border-emerald-200 text-emerald-700 font-bold shadow-sm hover:bg-emerald-50"
+  >
+    📚 GSEB Previous Year Papers →
+  </button>
+</div>
+
+{showGsebLibrary && (
+  <div className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3">
+    <div className="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl">
+      <div className="bg-gradient-to-r from-emerald-700 to-teal-700 p-5 text-white rounded-t-3xl flex justify-between">
+        <div>
+          <p className="text-xs tracking-widest text-emerald-200">STUDYSAATHI AI</p>
+          <h2 className="text-2xl font-black mt-1">GSEB Papers</h2>
+          <p className="text-sm text-emerald-100">Previous Year Question Papers</p>
+        </div>
+        <button
+          onClick={() => setShowGsebLibrary(false)}
+          className="w-9 h-9 rounded-full bg-white/20 text-xl"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="p-5 space-y-4">
+        <label className="block text-sm font-bold">Select Class</label>
+        <select
+          value={gsebClass}
+          onChange={(e) => {
+            setGsebClass(e.target.value);
+            setGsebStream(e.target.value === '10' ? 'SSC' : 'Commerce');
+          }}
+          className="w-full p-3 rounded-xl border"
+        >
+          <option value="10">Class 10 SSC</option>
+          <option value="12">Class 12 HSC</option>
+        </select>
+
+        {gsebClass === '12' && (
+          <>
+            <label className="block text-sm font-bold">Select Stream</label>
+            <select
+              value={gsebStream}
+              onChange={(e) => setGsebStream(e.target.value)}
+              className="w-full p-3 rounded-xl border"
+            >
+              <option value="Commerce">Commerce</option>
+              <option value="Science">Science</option>
+              <option value="Arts">Arts / General</option>
+            </select>
+          </>
+        )}
+
+        <label className="block text-sm font-bold">Select Year</label>
+        <select
+          value={gsebYear}
+          onChange={(e) => setGsebYear(e.target.value)}
+          className="w-full p-3 rounded-xl border"
+        >
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+        </select>
+
+        <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+          <p className="font-bold text-emerald-900">
+            Class {gsebClass} · {gsebStream} · {gsebYear}
+          </p>
+          <p className="text-sm text-emerald-700 mt-1">
+            Official GSEB question paper resources.
+          </p>
+        </div>
+
+        {gsebClass === '12' && gsebStream === 'Science' &&
+         gsebYear === '2021' && (
+          <a
+            href="https://www.gsebeservice.com/assets/pdf/quepaper/12S/12S960119.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-center p-4 rounded-xl bg-emerald-600 text-white font-bold"
+          >
+            📄 Open Official 2021 PDF
+          </a>
+        )}
+
+        {gsebClass === '12' && gsebStream === 'Science' &&
+         gsebYear === '2022' && (
+          <a
+            href="https://www.gsebeservice.com/assets/pdf/quepaper/12S/12S587541.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-center p-4 rounded-xl bg-emerald-600 text-white font-bold"
+          >
+            📄 Open Official 2022 PDF
+          </a>
+        )}
+
+        <a
+          href={
+            gsebClass === '10'
+              ? 'https://www.gsebeservice.com/Web/get_quepaper_list?type=10'
+              : gsebStream === 'Science'
+                ? 'https://www.gsebeservice.com/Web/get_quepaper_list?type=12S'
+                : 'https://www.gsebeservice.com/Web/get_quepaper_list?type=12'
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block text-center p-4 rounded-xl border border-emerald-200 text-emerald-800 font-bold"
+        >
+          Browse Official GSEB Papers ↗
+        </a>
+
+        <p className="text-xs text-slate-500 text-center">
+          Only verified direct PDFs are shown. Other papers can be checked in the official GSEB collection.
+        </p>
+      </div>
+    </div>
+  </div>
+)}
+      
 
       {/* Clean AI-only StudySaathi dashboard */}
       <section className="ss-dashboard-hero mx-auto w-full max-w-6xl px-3 sm:px-5 pt-4 pb-3">
