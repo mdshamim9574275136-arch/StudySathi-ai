@@ -534,4 +534,4 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                             Correct answer: {question.options[question.correctIndex]}
                           </p>
 
-                          {question.explanation &
+                          {question.explanation && (
